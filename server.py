@@ -16,6 +16,7 @@ def handle():
         script = data.get('script')
         if username and action:
             commands[username] = {'action': action, 'script': script}
+            print(f"[POST] {username} -> {action}")
             return jsonify({'success': True})
         return jsonify({'error': 'Missing data'}), 400
     
@@ -26,6 +27,7 @@ def handle():
         if username in commands:
             cmd = commands[username]
             del commands[username]
+            print(f"[GET] {username} -> {cmd['action']}")
             return jsonify(cmd)
         return jsonify({'action': 'idle'})
 
